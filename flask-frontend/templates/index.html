@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}RAG Chatbot - Flask{% endblock %}
+
+{% block content %}
+<div class="app-container">
+    <!-- Header -->
+    <header class="header">
+        <h1><i class="fas fa-robot"></i> RAG Chatbot</h1>
+        <p>Chattez avec vos documents PDF</p>
+    </header>
+
+    <div class="main-content">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="upload-section">
+                <h3><i class="fas fa-upload"></i> Upload PDF</h3>
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-content">
+                        <i class="fas fa-file-pdf upload-icon"></i>
+                        <p>Glissez-déposez votre PDF ici</p>
+                        <p class="upload-subtext">ou cliquez pour sélectionner</p>
+                        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i> Choisir un fichier
+                        </button>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Upload en cours...</p>
+                </div>
+
+                <!-- Documents List -->
+                <div class="documents-section">
+                    <h4><i class="fas fa-folder"></i> Documents</h4>
+                    <div id="documentsList" class="documents-list">
+                        <p class="no-documents">Aucun document uploadé</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h3><i class="fas fa-comments"></i> Conversation</h3>
+                <div id="apiStatus" class="api-status offline">
+                    <i class="fas fa-circle"></i> API non disponible
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message">
+                    <i class="fas fa-robot welcome-icon"></i>
+                    <h3>Bienvenue dans RAG Chatbot</h3>
+                    <p>Uploader un PDF et posez vos questions pour obtenir des réponses basées sur votre contenu.</p>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Posez votre question..." 
+                        rows="3"
+                        disabled
+                    ></textarea>
+                    <button id="sendButton" class="btn-send" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <p id="inputHelp" class="input-help">
+                    Veuillez d'abord uploader un PDF pour commencer à chatter.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay" style="display: none;">
+    <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Chargement...</p>
+    </div>
+</div>
+{% endblock %}
